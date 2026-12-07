@@ -35,7 +35,7 @@ add_bin_export() {
 
 # Move application files to a new directory.
 move_app_files() {
-   local files=("${@:1:$#-1}")
+    local files=("${@:1:$#-1}")
 
     if ! sudo mv -v "${files[@]}" "${!#}"; then
         error "Failed to move application files to '${!#}'"

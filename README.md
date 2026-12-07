@@ -5,14 +5,14 @@
 # DotnetCat
 
 <div align="left">
-    <img src="https://img.shields.io/badge/c%23-v14-9325ff" alt="csharp-14-badge" />
+    <img src="https://img.shields.io/badge/c%23-v15-9325ff" alt="csharp-15-badge" />
     <img src="https://img.shields.io/github/license/vandavey/DotnetCat" alt="license-badge" />
     <img src="https://img.shields.io/github/contributors/vandavey/DotnetCat?color=blue" alt="contributors-badge" />
     <img src="https://img.shields.io/github/issues-pr/vandavey/DotnetCat" alt="pull-requests-badge" />
 </div>
 
 Remote command shell application written in C# targeting the
-[.NET 10.0 runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+[.NET 11.0 runtime](https://dotnet.microsoft.com/download/dotnet/11.0).
 
 ***
 
@@ -88,7 +88,7 @@ standalone executables in the [Zips](src/DotnetCat/bin/Zips) directory.
 Download and execute the [dncat-install.sh](tools/dncat-install.sh) installer script using Bash:
 
 ```bash
-curl -sLS "https://raw.githubusercontent.com/vandavey/DotnetCat/master/tools/dncat-install.sh" | bash
+curl -fsSL "https://raw.githubusercontent.com/vandavey/DotnetCat/master/tools/dncat-install.sh" | bash
 ```
 
 <blockquote>
@@ -102,7 +102,7 @@ curl -sLS "https://raw.githubusercontent.com/vandavey/DotnetCat/master/tools/dnc
 Download and execute the [dncat-install.ps1](tools/dncat-install.ps1) installer script using PowerShell:
 
 ```powershell
-irm -d "https://raw.githubusercontent.com/vandavey/DotnetCat/master/tools/dncat-install.ps1" | powershell -
+irm -d "https://raw.githubusercontent.com/vandavey/DotnetCat/master/tools/dncat-install.ps1" | iex
 ```
 
 > [dncat-install.ps1](tools/dncat-install.ps1) only supports *x64*
@@ -134,7 +134,7 @@ directory and removing it from the local environment path.
 Execute the [dncat-uninstall.sh](tools/dncat-uninstall.sh) uninstaller script using Bash:
 
 ```bash
-source /opt/dncat/bin/dncat-uninstall.sh
+/opt/dncat/bin/dncat-uninstall.sh
 ```
 
 > [dncat-uninstall.sh](tools/dncat-uninstall.sh) only supports *ARM64* and *x64* architectures.
@@ -144,7 +144,7 @@ source /opt/dncat/bin/dncat-uninstall.sh
 Execute the [dncat-uninstall.ps1](tools/dncat-uninstall.ps1) uninstaller script using PowerShell:
 
 ```powershell
-gc "${env:ProgramFiles}\DotnetCat\dncat-uninstall.ps1" | powershell -
+& "${env:ProgramFiles}\DotnetCat\dncat-uninstall.ps1"
 ```
 
 > [dncat-uninstall.ps1](tools/dncat-uninstall.ps1) only supports *x64*
