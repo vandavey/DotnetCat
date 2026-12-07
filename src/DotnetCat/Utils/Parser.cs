@@ -85,20 +85,20 @@ internal sealed partial class Parser
         List<string> defraggedArgs = [];
 
         // Defragment the given arguments
-        for (int i = 0; i < args.Count; i++)
+        outerLoop: for (int i = 0; i < args.Count; i++)
         {
             bool begQuoted = args[i].StartsWithQuote();
 
             if (!begQuoted || (begQuoted && args[i].EndsWithQuote()))
             {
                 defraggedArgs.Add(args[i]);
-                continue;
+                continue outerLoop;
             }
 
             if (i == args.Count - 1)
             {
                 defraggedArgs.Add(args[i]);
-                break;
+                break outerLoop;
             }
 
             // Locate terminating argument and parse the range
@@ -113,10 +113,11 @@ internal sealed partial class Parser
                     {
                         argStr = argStr[1..^1];
                     }
-                    defraggedArgs.Add(argStr);
 
+                    defraggedArgs.Add(argStr);
                     i = j;
-                    break;
+
+                    continue outerLoop;
                 }
             }
         }

@@ -38,7 +38,10 @@ public class ExtensionsTests
         Action<object> action = v => actual.Add($"Test value: {v}");
         values.ForEach(action);
 
-        CollectionAssert.AreEquivalent(expected, actual, "Unexpected results.");
+        Assert.AreSequenceEqual(expected,
+                                actual,
+                                SequenceOrder.InAnyOrder,
+                                "Unexpected results.");
     }
 
     /// <summary>
@@ -837,7 +840,10 @@ public class ExtensionsTests
         (int, object)[] expected = [.. values!.Select((v, i) => (i, v))];
         (int, object)[] actual = [.. values.Enumerate()];
 
-        CollectionAssert.AreEquivalent(expected, actual, "Unexpected results.");
+        Assert.AreSequenceEqual(expected,
+                                actual,
+                                SequenceOrder.InAnyOrder,
+                                "Unexpected results.");
     }
 
     /// <summary>
@@ -854,7 +860,10 @@ public class ExtensionsTests
         (int, string)[] expected = [];
         (int, string)[] actual = [.. values.Enumerate()];
 
-        CollectionAssert.AreEquivalent(expected, actual, "Unexpected results.");
+        Assert.AreSequenceEqual(expected,
+                                actual,
+                                SequenceOrder.InAnyOrder,
+                                "Unexpected results.");
     }
 
     /// <summary>
@@ -880,7 +889,10 @@ public class ExtensionsTests
         (int, double)[] expected = [.. enumeratedValues.Where(filter)];
         (int, double)[] actual = [.. values.Enumerate(filter)];
 
-        CollectionAssert.AreEquivalent(expected, actual, "Unexpected results.");
+        Assert.AreSequenceEqual(expected,
+                                actual,
+                                SequenceOrder.InAnyOrder,
+                                "Unexpected results.");
     }
 
     /// <summary>
@@ -901,7 +913,10 @@ public class ExtensionsTests
         (int, double)[] expected = [];
         (int, double)[] actual = [.. values.Enumerate(filter)];
 
-        CollectionAssert.AreEquivalent(expected, actual, "Unexpected results.");
+        Assert.AreSequenceEqual(expected,
+                                actual,
+                                SequenceOrder.InAnyOrder,
+                                "Unexpected results.");
     }
 #endregion // MethodTests
 }
